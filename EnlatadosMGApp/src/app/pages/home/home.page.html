@@ -1,0 +1,60 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Enlatados MG</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="home-container">
+
+    <div class="hero-card">
+      <div>
+        <h1>Menú principal</h1>
+        <p>Gestión de clientes, pedidos, vehículos, repartidores y reportes.</p>
+      </div>
+
+      <div class="hero-icon">
+        MG
+      </div>
+    </div>
+
+    <div class="menu-grid">
+
+      <ion-button expand="block" routerLink="/usuarios" class="menu-button usuarios">
+  Usuarios
+</ion-button>
+
+      <ion-button expand="block" routerLink="/perfil" class="menu-button perfil">
+        Perfil
+      </ion-button>
+
+      <ion-button expand="block" routerLink="/clientes" class="menu-button clientes">
+        Clientes
+      </ion-button>
+
+      <ion-button expand="block" routerLink="/repartidores" class="menu-button repartidores">
+        Repartidores
+      </ion-button>
+
+      <ion-button expand="block" routerLink="/vehiculos" class="menu-button vehiculos">
+        Vehículos
+      </ion-button>
+
+      <ion-button expand="block" routerLink="/pedidos" class="menu-button pedidos">
+        Pedidos
+      </ion-button>
+
+      <ion-button expand="block" routerLink="/reportes" class="menu-button reportes">
+        Reportes
+      </ion-button>
+
+    </div>
+
+    <ion-button expand="block" color="medium" class="logout-button" (click)="cerrarSesion()">
+      Cerrar sesión
+    </ion-button>
+
+  </div>
+
+</ion-content>

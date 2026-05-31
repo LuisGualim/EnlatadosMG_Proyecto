@@ -1,0 +1,123 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Reportes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="page-container reportes-page">
+
+    <div class="page-hero">
+      <div>
+        <span class="hero-label">Visualización de estructuras</span>
+        <h1>Reportes</h1>
+        <p>Genera gráficas de usuarios, almacén, clientes AVL, repartidores, vehículos y pedidos.</p>
+      </div>
+
+      <div class="hero-counter">
+        <span>{{ reportes.length }}</span>
+        <small>Reportes</small>
+      </div>
+    </div>
+
+    <ion-card class="main-action-card">
+      <ion-card-content>
+        <div class="main-action-content">
+          <div>
+            <h2>Generar todos los reportes</h2>
+            <p>
+              Esta opción ejecuta la generación de todas las estructuras disponibles.
+            </p>
+          </div>
+
+          <ion-button color="tertiary" (click)="generarTodos()">
+            Generar todos
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="message success-message" *ngIf="mensaje">
+      {{ mensaje }}
+    </div>
+
+    <div class="message error-message" *ngIf="error">
+      {{ error }}
+    </div>
+
+    <div class="section-header">
+      <div>
+        <h2>Listado de reportes</h2>
+        <p>Selecciona una estructura para generar y visualizar su gráfica.</p>
+      </div>
+    </div>
+
+    <div class="reportes-grid">
+
+      <ion-card class="reporte-card" *ngFor="let reporte of reportes">
+
+        <ion-card-header>
+          <div class="reporte-header">
+            <div class="reporte-icon">
+              MG
+            </div>
+
+            <div>
+              <ion-card-title>
+                {{ reporte.titulo }}
+              </ion-card-title>
+              <span class="reporte-subtitle">
+                {{ reporte.ruta }}
+              </span>
+            </div>
+          </div>
+        </ion-card-header>
+
+        <ion-card-content>
+
+          <p class="reporte-description">
+            {{ reporte.descripcion }}
+          </p>
+
+          <div class="reporte-actions">
+            <ion-button
+              expand="block"
+              color="primary"
+              [disabled]="estaCargando(reporte)"
+              (click)="generarReporte(reporte)">
+              {{ estaCargando(reporte) ? 'Generando...' : 'Generar reporte' }}
+            </ion-button>
+
+            <ion-button
+              expand="block"
+              color="medium"
+              [disabled]="!reporte.imagenUrl"
+              (click)="abrirReporte(reporte)">
+              Abrir imagen
+            </ion-button>
+          </div>
+
+          <div class="preview-box" *ngIf="reporte.imagenUrl">
+            <div class="preview-header">
+              <strong>Vista previa</strong>
+              <span>Generado correctamente</span>
+            </div>
+
+            <div class="contenedor-imagen">
+              <img [src]="reporte.imagenUrl" [alt]="reporte.titulo">
+            </div>
+          </div>
+
+        </ion-card-content>
+
+      </ion-card>
+
+    </div>
+
+  </div>
+
+</ion-content>

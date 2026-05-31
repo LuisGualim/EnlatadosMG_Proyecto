@@ -1,0 +1,33 @@
+﻿# Java / Gradle
+.gradle/
+build/
+out/
+*.class
+*.log
+
+# IntelliJ
+.idea/
+*.iml
+
+# Ionic / Angular
+node_modules/
+www/
+dist/
+.angular/
+coverage/
+
+# VS Code
+.vscode/
+
+# Android / APK no utilizados
+android/
+*.apk
+*.aab
+
+# Temporales
+.DS_Store
+Thumbs.db
+
+# Comprimidos
+*.zip
+*.rar

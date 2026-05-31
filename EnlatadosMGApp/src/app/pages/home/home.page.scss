@@ -1,0 +1,124 @@
+.home-container {
+  max-width: 950px;
+  margin: 0 auto;
+  animation: fadeInHome 0.45s ease both;
+}
+
+.hero-card {
+  background: linear-gradient(135deg, #0b5ed7, #6c5ce7);
+  color: #ffffff;
+  border-radius: 24px;
+  padding: 28px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 12px 28px rgba(11, 94, 215, 0.30);
+}
+
+.hero-card h1 {
+  margin: 0 0 8px 0;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.hero-card p {
+  margin: 0;
+  color: #e8efff;
+  font-size: 15px;
+}
+
+.hero-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.18);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.menu-button {
+  height: 58px;
+  font-size: 15px;
+}
+
+.menu-button::part(native) {
+  border-radius: 18px;
+}
+
+.perfil {
+  --background: linear-gradient(135deg, #34495e, #2c3e50);
+}
+
+.clientes {
+  --background: linear-gradient(135deg, #0b5ed7, #084298);
+}
+
+.repartidores {
+  --background: linear-gradient(135deg, #00b894, #009879);
+}
+
+.vehiculos {
+  --background: linear-gradient(135deg, #6c5ce7, #5146c6);
+}
+
+.pedidos {
+  --background: linear-gradient(135deg, #f39c12, #d68910);
+}
+
+.reportes {
+  --background: linear-gradient(135deg, #e84393, #c2185b);
+}
+
+.logout-button {
+  margin-top: 22px;
+  height: 52px;
+}
+
+@keyframes fadeInHome {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (max-width: 650px) {
+  .hero-card {
+    padding: 22px;
+  }
+
+  .hero-card h1 {
+    font-size: 24px;
+  }
+
+  .hero-icon {
+    width: 58px;
+    height: 58px;
+    font-size: 20px;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .usuarios {
+  --background: linear-gradient(135deg, #2d3436, #636e72);
+}
+
+}

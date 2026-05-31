@@ -1,0 +1,161 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import '@ionic/angular/css/palettes/dark.system.css';
+
+* {
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+ion-content {
+  --background: linear-gradient(180deg, #f4f7fb 0%, #eef3f9 100%);
+}
+
+ion-toolbar {
+  --background: linear-gradient(90deg, #0b5ed7, #084298);
+  --color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+ion-title {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+ion-card {
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  overflow: hidden;
+  animation: fadeInUp 0.35s ease both;
+}
+
+ion-card-header {
+  background: #ffffff;
+}
+
+ion-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+ion-button {
+  --border-radius: 14px;
+  --box-shadow: 0 6px 14px rgba(11, 94, 215, 0.25);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+}
+
+ion-button::part(native) {
+  transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+}
+
+ion-button:hover::part(native) {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+ion-button:active::part(native) {
+  transform: scale(0.97);
+}
+
+ion-item {
+  --background: #ffffff;
+  --border-radius: 14px;
+  --padding-start: 14px;
+  --inner-padding-end: 14px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+}
+
+ion-input,
+ion-textarea,
+ion-select {
+  --highlight-color-focused: #0b5ed7;
+}
+
+ion-badge {
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-weight: 700;
+}
+
+h2 {
+  color: #1f2937;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+p {
+  color: #4b5563;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1f2937;
+  margin-bottom: 16px;
+}
+
+.info-card {
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.10);
+}
+
+.action-button {
+  margin-top: 10px;
+}

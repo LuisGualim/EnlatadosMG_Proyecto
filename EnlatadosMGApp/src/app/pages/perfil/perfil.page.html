@@ -1,0 +1,100 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="page-container perfil-page">
+
+    <div class="page-hero">
+      <div>
+        <span class="hero-label">Sesión activa</span>
+        <h1>Perfil de usuario</h1>
+        <p>Información del usuario autenticado en el sistema Enlatados MG.</p>
+      </div>
+
+      <div class="hero-avatar" *ngIf="usuario">
+        {{ usuario.nombre.charAt(0) }}{{ usuario.apellidos.charAt(0) }}
+      </div>
+    </div>
+
+    <p class="loading-text" *ngIf="cargando">
+      Cargando perfil...
+    </p>
+
+    <div class="message error-message" *ngIf="error">
+      {{ error }}
+    </div>
+
+    <ion-card class="profile-card" *ngIf="usuario">
+
+      <ion-card-header>
+        <div class="profile-header">
+
+          <div class="profile-avatar">
+            {{ usuario.nombre.charAt(0) }}{{ usuario.apellidos.charAt(0) }}
+          </div>
+
+          <div>
+            <ion-card-title>
+              {{ usuario.nombre }} {{ usuario.apellidos }}
+            </ion-card-title>
+
+            <span class="profile-subtitle">
+              Usuario autorizado del sistema
+            </span>
+          </div>
+
+        </div>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <div class="profile-info-grid">
+
+          <div class="profile-info-item">
+            <strong>ID de usuario</strong>
+            <span>{{ usuario.id }}</span>
+          </div>
+
+          <div class="profile-info-item">
+            <strong>Nombre</strong>
+            <span>{{ usuario.nombre }}</span>
+          </div>
+
+          <div class="profile-info-item">
+            <strong>Apellidos</strong>
+            <span>{{ usuario.apellidos }}</span>
+          </div>
+
+          <div class="profile-info-item">
+            <strong>Contraseña</strong>
+            <span>No se muestra por seguridad</span>
+          </div>
+
+        </div>
+
+        <div class="security-box">
+          <h3>Información de seguridad</h3>
+          <p>
+            La sesión actual fue validada mediante la API del sistema. Para proteger la información,
+            la contraseña no se muestra dentro de la aplicación móvil.
+          </p>
+        </div>
+
+        <ion-button expand="block" color="medium" class="logout-button" (click)="cerrarSesion()">
+          Cerrar sesión
+        </ion-button>
+
+      </ion-card-content>
+
+    </ion-card>
+
+  </div>
+
+</ion-content>

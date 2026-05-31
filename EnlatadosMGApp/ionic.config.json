@@ -1,0 +1,7 @@
+{
+  "name": "EnlatadosMGApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

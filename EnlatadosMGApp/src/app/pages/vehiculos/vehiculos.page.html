@@ -1,0 +1,270 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Vehículos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="page-container vehiculos-page">
+
+    <div class="page-hero">
+      <div>
+        <span class="hero-label">Gestión de transporte</span>
+        <h1>Vehículos</h1>
+        <p>Administra los vehículos disponibles para la asignación de entregas.</p>
+      </div>
+
+      <div class="hero-counter">
+        <span>{{ vehiculos.length }}</span>
+        <small>Vehículos</small>
+      </div>
+    </div>
+
+    <ion-card class="csv-card">
+      <ion-card-header>
+        <ion-card-title>
+          Carga masiva de vehículos
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <div class="csv-layout">
+
+          <div class="csv-info">
+            <p class="csv-description">
+              Selecciona un archivo CSV para cargar vehículos de forma masiva.
+            </p>
+
+            <div class="csv-format-title">
+              Formato requerido:
+            </div>
+
+            <div class="csv-format">
+              Placa;Marca;Modelo;Color;Anio
+            </div>
+          </div>
+
+          <div class="csv-action-box">
+
+            <input
+              #vehiculosCsvInput
+              type="file"
+              accept=".csv"
+              hidden
+              style="display: none;"
+              (change)="cargarCsvVehiculos($event)">
+
+            <div class="file-icon">
+              CSV
+            </div>
+
+            <div class="file-status">
+              <strong *ngIf="!nombreArchivoCsv">
+                Ningún archivo seleccionado
+              </strong>
+
+              <strong *ngIf="nombreArchivoCsv">
+                {{ nombreArchivoCsv }}
+              </strong>
+
+              <span *ngIf="!cargandoCsv">
+                Archivo permitido: .csv
+              </span>
+
+              <span *ngIf="cargandoCsv">
+                Cargando archivo...
+              </span>
+            </div>
+
+            <ion-button
+              expand="block"
+              color="tertiary"
+              [disabled]="cargandoCsv"
+              (click)="vehiculosCsvInput.click()">
+              {{ cargandoCsv ? 'Cargando...' : 'Seleccionar archivo CSV' }}
+            </ion-button>
+
+          </div>
+
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="form-card">
+      <ion-card-header>
+        <ion-card-title>
+          {{ editando ? 'Modificar vehículo' : 'Registrar nuevo vehículo' }}
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <div class="form-grid">
+
+          <ion-item>
+            <ion-input
+              label="Placa"
+              labelPlacement="stacked"
+              type="text"
+              name="placa"
+              [(ngModel)]="formulario.placa"
+              [disabled]="editando">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Marca"
+              labelPlacement="stacked"
+              type="text"
+              name="marca"
+              [(ngModel)]="formulario.marca">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Modelo"
+              labelPlacement="stacked"
+              type="text"
+              name="modelo"
+              [(ngModel)]="formulario.modelo">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Color"
+              labelPlacement="stacked"
+              type="text"
+              name="color"
+              [(ngModel)]="formulario.color">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Año"
+              labelPlacement="stacked"
+              type="number"
+              name="anio"
+              [(ngModel)]="formulario.anio">
+            </ion-input>
+          </ion-item>
+
+        </div>
+
+        <div class="form-actions">
+          <ion-button expand="block" color="tertiary" (click)="guardarVehiculo()">
+            {{ editando ? 'Guardar cambios' : 'Crear vehículo' }}
+          </ion-button>
+
+          <ion-button
+            *ngIf="editando"
+            expand="block"
+            color="medium"
+            (click)="cancelarEdicion()">
+            Cancelar edición
+          </ion-button>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+    <div class="message success-message" *ngIf="mensaje">
+      {{ mensaje }}
+    </div>
+
+    <div class="message error-message" *ngIf="error">
+      {{ error }}
+    </div>
+
+    <div class="section-header">
+      <div>
+        <h2>Listado de vehículos</h2>
+        <p>Vehículos registrados en la cola de asignación para pedidos.</p>
+      </div>
+
+      <ion-button size="small" fill="outline" color="tertiary" (click)="cargarVehiculos()">
+        Actualizar
+      </ion-button>
+    </div>
+
+    <p class="loading-text" *ngIf="cargando">
+      Cargando vehículos...
+    </p>
+
+    <div class="cards-grid" *ngIf="!cargando && vehiculos.length > 0">
+      <ion-card class="data-card" *ngFor="let vehiculo of vehiculos">
+        <ion-card-header>
+          <div class="card-title-row">
+            <div>
+              <ion-card-title>
+                {{ vehiculo.placa }}
+              </ion-card-title>
+              <span class="card-subtitle">
+                {{ vehiculo.marca }} {{ vehiculo.modelo }}
+              </span>
+            </div>
+
+            <div class="vehicle-icon">
+              {{ vehiculo.placa.substring(0, 2) }}
+            </div>
+          </div>
+        </ion-card-header>
+
+        <ion-card-content>
+
+          <div class="vehicle-banner">
+            Vehículo disponible para asignación FIFO
+          </div>
+
+          <div class="info-row">
+            <strong>Marca</strong>
+            <span>{{ vehiculo.marca }}</span>
+          </div>
+
+          <div class="info-row">
+            <strong>Modelo</strong>
+            <span>{{ vehiculo.modelo }}</span>
+          </div>
+
+          <div class="info-row">
+            <strong>Color</strong>
+            <span>{{ vehiculo.color }}</span>
+          </div>
+
+          <div class="info-row">
+            <strong>Año</strong>
+            <span>{{ vehiculo.anio }}</span>
+          </div>
+
+          <div class="card-actions">
+            <ion-button expand="block" color="warning" (click)="editarVehiculo(vehiculo)">
+              Editar
+            </ion-button>
+
+            <ion-button expand="block" color="danger" (click)="eliminarVehiculo(vehiculo.placa)">
+              Eliminar
+            </ion-button>
+          </div>
+
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <div class="empty-state" *ngIf="!cargando && vehiculos.length === 0">
+      <div class="empty-icon">MG</div>
+      <h3>No hay vehículos registrados</h3>
+      <p>Cuando registres vehículos, aparecerán en esta sección.</p>
+    </div>
+
+  </div>
+
+</ion-content>

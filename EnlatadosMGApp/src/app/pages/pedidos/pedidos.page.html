@@ -1,0 +1,249 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Pedidos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="page-container pedidos-page">
+
+    <div class="page-hero">
+      <div>
+        <span class="hero-label">Gestión de distribución</span>
+        <h1>Pedidos</h1>
+        <p>Administra pedidos, cajas asignadas, clientes, repartidores y vehículos.</p>
+      </div>
+
+      <div class="hero-counter">
+        <span>{{ pedidos.length }}</span>
+        <small>Pedidos</small>
+      </div>
+    </div>
+
+    <div class="top-grid">
+
+      <ion-card class="almacen-card">
+        <ion-card-header>
+          <ion-card-title>Almacén</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+
+          <div class="stock-box">
+            <span>{{ totalCajas }}</span>
+            <p>Cajas disponibles</p>
+          </div>
+
+          <ion-item>
+            <ion-input
+              label="Agregar cajas"
+              labelPlacement="stacked"
+              type="number"
+              name="cantidadAgregarCajas"
+              [(ngModel)]="cantidadAgregarCajas">
+            </ion-input>
+          </ion-item>
+
+          <ion-button expand="block" color="tertiary" (click)="agregarCajasAlmacen()">
+            Agregar cajas
+          </ion-button>
+
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="form-card">
+        <ion-card-header>
+          <ion-card-title>Crear nuevo pedido</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+
+          <div class="form-grid">
+
+            <ion-item>
+              <ion-input
+                label="Departamento de origen"
+                labelPlacement="stacked"
+                type="text"
+                name="departamentoOrigen"
+                [(ngModel)]="formulario.departamentoOrigen">
+              </ion-input>
+            </ion-item>
+
+            <ion-item>
+              <ion-input
+                label="Departamento de destino"
+                labelPlacement="stacked"
+                type="text"
+                name="departamentoDestino"
+                [(ngModel)]="formulario.departamentoDestino">
+              </ion-input>
+            </ion-item>
+
+          </div>
+
+          <ion-item>
+            <ion-select
+              label="Cliente"
+              labelPlacement="stacked"
+              name="cuiCliente"
+              [(ngModel)]="formulario.cuiCliente"
+              placeholder="Seleccione un cliente">
+              <ion-select-option
+                *ngFor="let cliente of clientes"
+                [value]="cliente.cui">
+                {{ cliente.cui }} - {{ cliente.nombre }} {{ cliente.apellidos }}
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Cantidad de cajas"
+              labelPlacement="stacked"
+              type="number"
+              name="cantidadCajas"
+              [(ngModel)]="formulario.cantidadCajas">
+            </ion-input>
+          </ion-item>
+
+          <ion-button
+            expand="block"
+            color="primary"
+            [disabled]="guardando"
+            (click)="crearPedido()">
+            {{ guardando ? 'Creando pedido...' : 'Crear pedido' }}
+          </ion-button>
+
+        </ion-card-content>
+      </ion-card>
+
+    </div>
+
+    <div class="message success-message" *ngIf="mensaje">
+      {{ mensaje }}
+    </div>
+
+    <div class="message error-message" *ngIf="error">
+      {{ error }}
+    </div>
+
+    <div class="section-header">
+      <div>
+        <h2>Listado de pedidos</h2>
+        <p>Pedidos registrados con cliente, repartidor, vehículo y cajas asignadas.</p>
+      </div>
+
+      <ion-button size="small" fill="outline" color="primary" (click)="cargarDatos()">
+        Actualizar
+      </ion-button>
+    </div>
+
+    <p class="loading-text" *ngIf="cargando">
+      Cargando pedidos...
+    </p>
+
+    <div class="pedidos-grid" *ngIf="!cargando && pedidos.length > 0">
+
+      <ion-card class="pedido-card" *ngFor="let pedido of pedidos">
+
+        <ion-card-header>
+          <div class="pedido-header">
+            <div>
+              <ion-card-title>
+                Pedido #{{ pedido.numeroPedido }}
+              </ion-card-title>
+
+              <span class="pedido-fecha">
+                {{ pedido.fechaHoraInicio | date:'dd/MM/yyyy HH:mm' }}
+              </span>
+            </div>
+
+            <ion-badge [color]="colorEstado(pedido.estado)">
+              {{ pedido.estado }}
+            </ion-badge>
+          </div>
+        </ion-card-header>
+
+        <ion-card-content>
+
+          <div class="ruta-box">
+            <div>
+              <strong>Origen</strong>
+              <span>{{ pedido.departamentoOrigen }}</span>
+            </div>
+
+            <div class="ruta-arrow">
+              →
+            </div>
+
+            <div>
+              <strong>Destino</strong>
+              <span>{{ pedido.departamentoDestino }}</span>
+            </div>
+          </div>
+
+          <div class="summary-grid">
+
+            <div class="summary-item">
+              <strong>Cajas</strong>
+              <span>{{ pedido.numeroCajas }}</span>
+            </div>
+
+            <div class="summary-item">
+              <strong>Cliente</strong>
+              <span>{{ pedido.cliente?.nombre }} {{ pedido.cliente?.apellidos }}</span>
+            </div>
+
+            <div class="summary-item">
+              <strong>Repartidor</strong>
+              <span>{{ pedido.repartidor?.nombre }} {{ pedido.repartidor?.apellidos }}</span>
+            </div>
+
+            <div class="summary-item">
+              <strong>Vehículo</strong>
+              <span>
+                {{ pedido.vehiculo?.placa }} - {{ pedido.vehiculo?.marca }}
+              </span>
+            </div>
+
+          </div>
+
+          <div class="cajas-pedido" *ngIf="pedido.cajas && pedido.cajas.length > 0">
+            <h3>Cajas asignadas</h3>
+
+            <div class="cajas-grid">
+              <div class="caja-item" *ngFor="let caja of pedido.cajas">
+                <strong>Caja #{{ caja.correlativo }}</strong>
+                <span>{{ caja.fechaIngreso | date:'dd/MM/yyyy HH:mm' }}</span>
+              </div>
+            </div>
+          </div>
+
+          <ion-button
+            *ngIf="esPedidoPendiente(pedido)"
+            expand="block"
+            color="success"
+            class="complete-button"
+            (click)="completarPedido(pedido)">
+            Completar pedido
+          </ion-button>
+
+        </ion-card-content>
+      </ion-card>
+
+    </div>
+
+    <div class="empty-state" *ngIf="!cargando && pedidos.length === 0">
+      <div class="empty-icon">MG</div>
+      <h3>No hay pedidos registrados</h3>
+      <p>Cuando crees pedidos, aparecerán en esta sección.</p>
+    </div>
+
+  </div>
+
+</ion-content>

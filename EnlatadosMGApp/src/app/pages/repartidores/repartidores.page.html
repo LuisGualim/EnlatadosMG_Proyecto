@@ -1,0 +1,261 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Repartidores</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="page-container repartidores-page">
+
+    <div class="page-hero">
+      <div>
+        <span class="hero-label">Gestión de entregas</span>
+        <h1>Repartidores</h1>
+        <p>Administra el personal disponible para la asignación de pedidos.</p>
+      </div>
+
+      <div class="hero-counter">
+        <span>{{ repartidores.length }}</span>
+        <small>Disponibles</small>
+      </div>
+    </div>
+
+    <ion-card class="csv-card">
+      <ion-card-header>
+        <ion-card-title>
+          Carga masiva de repartidores
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <div class="csv-layout">
+
+          <div class="csv-info">
+            <p class="csv-description">
+              Selecciona un archivo CSV para cargar repartidores de forma masiva.
+            </p>
+
+            <div class="csv-format-title">
+              Formato requerido:
+            </div>
+
+            <div class="csv-format">
+              CUI;Nombre;Apellidos;Licencia;Telefono
+            </div>
+          </div>
+
+          <div class="csv-action-box">
+
+            <input
+              #repartidoresCsvInput
+              type="file"
+              accept=".csv"
+              hidden
+              style="display: none;"
+              (change)="cargarCsvRepartidores($event)">
+
+            <div class="file-icon">
+              CSV
+            </div>
+
+            <div class="file-status">
+              <strong *ngIf="!nombreArchivoCsv">
+                Ningún archivo seleccionado
+              </strong>
+
+              <strong *ngIf="nombreArchivoCsv">
+                {{ nombreArchivoCsv }}
+              </strong>
+
+              <span *ngIf="!cargandoCsv">
+                Archivo permitido: .csv
+              </span>
+
+              <span *ngIf="cargandoCsv">
+                Cargando archivo...
+              </span>
+            </div>
+
+            <ion-button
+              expand="block"
+              color="secondary"
+              [disabled]="cargandoCsv"
+              (click)="repartidoresCsvInput.click()">
+              {{ cargandoCsv ? 'Cargando...' : 'Seleccionar archivo CSV' }}
+            </ion-button>
+
+          </div>
+
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="form-card">
+      <ion-card-header>
+        <ion-card-title>
+          {{ editando ? 'Modificar repartidor' : 'Registrar nuevo repartidor' }}
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <div class="form-grid">
+
+          <ion-item>
+            <ion-input
+              label="CUI"
+              labelPlacement="stacked"
+              type="number"
+              name="cui"
+              [(ngModel)]="formulario.cui"
+              [disabled]="editando">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Nombre"
+              labelPlacement="stacked"
+              type="text"
+              name="nombre"
+              [(ngModel)]="formulario.nombre">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Apellidos"
+              labelPlacement="stacked"
+              type="text"
+              name="apellidos"
+              [(ngModel)]="formulario.apellidos">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Teléfono"
+              labelPlacement="stacked"
+              type="text"
+              name="telefono"
+              [(ngModel)]="formulario.telefono">
+            </ion-input>
+          </ion-item>
+
+        </div>
+
+        <ion-item>
+          <ion-select
+            label="Licencia"
+            labelPlacement="stacked"
+            name="licencia"
+            [(ngModel)]="formulario.licencia"
+            placeholder="Seleccione tipo de licencia">
+            <ion-select-option value="A">Tipo A</ion-select-option>
+            <ion-select-option value="B">Tipo B</ion-select-option>
+            <ion-select-option value="C">Tipo C</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <div class="form-actions">
+          <ion-button expand="block" color="secondary" (click)="guardarRepartidor()">
+            {{ editando ? 'Guardar cambios' : 'Crear repartidor' }}
+          </ion-button>
+
+          <ion-button
+            *ngIf="editando"
+            expand="block"
+            color="medium"
+            (click)="cancelarEdicion()">
+            Cancelar edición
+          </ion-button>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+    <div class="message success-message" *ngIf="mensaje">
+      {{ mensaje }}
+    </div>
+
+    <div class="message error-message" *ngIf="error">
+      {{ error }}
+    </div>
+
+    <div class="section-header">
+      <div>
+        <h2>Listado de repartidores</h2>
+        <p>Repartidores registrados en la cola de asignación.</p>
+      </div>
+
+      <ion-button size="small" fill="outline" color="secondary" (click)="cargarRepartidores()">
+        Actualizar
+      </ion-button>
+    </div>
+
+    <p class="loading-text" *ngIf="cargando">
+      Cargando repartidores...
+    </p>
+
+    <div class="cards-grid" *ngIf="!cargando && repartidores.length > 0">
+      <ion-card class="data-card" *ngFor="let repartidor of repartidores">
+        <ion-card-header>
+          <div class="card-title-row">
+            <div>
+              <ion-card-title>
+                {{ repartidor.nombre }} {{ repartidor.apellidos }}
+              </ion-card-title>
+              <span class="card-subtitle">CUI: {{ repartidor.cui }}</span>
+            </div>
+
+            <div class="avatar-circle">
+              {{ repartidor.nombre.charAt(0) }}{{ repartidor.apellidos.charAt(0) }}
+            </div>
+          </div>
+        </ion-card-header>
+
+        <ion-card-content>
+
+          <div class="info-row">
+            <strong>Licencia</strong>
+            <span>Tipo {{ repartidor.licencia }}</span>
+          </div>
+
+          <div class="info-row">
+            <strong>Teléfono</strong>
+            <span>{{ repartidor.telefono }}</span>
+          </div>
+
+          <div class="status-pill">
+            Disponible para asignación FIFO
+          </div>
+
+          <div class="card-actions">
+            <ion-button expand="block" color="warning" (click)="editarRepartidor(repartidor)">
+              Editar
+            </ion-button>
+
+            <ion-button expand="block" color="danger" (click)="eliminarRepartidor(repartidor.cui)">
+              Eliminar
+            </ion-button>
+          </div>
+
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <div class="empty-state" *ngIf="!cargando && repartidores.length === 0">
+      <div class="empty-icon">MG</div>
+      <h3>No hay repartidores registrados</h3>
+      <p>Cuando registres repartidores, aparecerán en esta sección.</p>
+    </div>
+
+  </div>
+
+</ion-content>

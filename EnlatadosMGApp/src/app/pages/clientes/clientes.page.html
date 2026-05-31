@@ -1,0 +1,253 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Clientes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="page-container clientes-page">
+
+    <div class="page-hero">
+      <div>
+        <span class="hero-label">Gestión comercial</span>
+        <h1>Clientes</h1>
+        <p>Administra los clientes registrados para promociones, descuentos y pedidos.</p>
+      </div>
+
+      <div class="hero-counter">
+        <span>{{ clientes.length }}</span>
+        <small>Clientes</small>
+      </div>
+    </div>
+
+    <ion-card class="csv-card">
+      <ion-card-header>
+        <ion-card-title>
+          Carga masiva de clientes
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <div class="csv-layout">
+
+          <div class="csv-info">
+            <p class="csv-description">
+              Selecciona un archivo CSV para cargar clientes de forma masiva.
+            </p>
+
+            <div class="csv-format-title">
+              Formato requerido:
+            </div>
+
+            <div class="csv-format">
+              CUI;Nombre;Apellidos;Telefono;Direccion
+            </div>
+          </div>
+
+          <div class="csv-action-box">
+
+            <input
+              #clientesCsvInput
+              type="file"
+              accept=".csv"
+              hidden
+              style="display: none;"
+              (change)="cargarCsvClientes($event)">
+
+            <div class="file-icon">
+              CSV
+            </div>
+
+            <div class="file-status">
+              <strong *ngIf="!nombreArchivoCsv">
+                Ningún archivo seleccionado
+              </strong>
+
+              <strong *ngIf="nombreArchivoCsv">
+                {{ nombreArchivoCsv }}
+              </strong>
+
+              <span *ngIf="!cargandoCsv">
+                Archivo permitido: .csv
+              </span>
+
+              <span *ngIf="cargandoCsv">
+                Cargando archivo...
+              </span>
+            </div>
+
+            <ion-button
+              expand="block"
+              color="primary"
+              [disabled]="cargandoCsv"
+              (click)="clientesCsvInput.click()">
+              {{ cargandoCsv ? 'Cargando...' : 'Seleccionar archivo CSV' }}
+            </ion-button>
+
+          </div>
+
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="form-card">
+      <ion-card-header>
+        <ion-card-title>
+          {{ editando ? 'Modificar cliente' : 'Registrar nuevo cliente' }}
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <div class="form-grid">
+
+          <ion-item>
+            <ion-input
+              label="CUI"
+              labelPlacement="stacked"
+              type="number"
+              name="cui"
+              [(ngModel)]="formulario.cui"
+              [disabled]="editando">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Nombre"
+              labelPlacement="stacked"
+              type="text"
+              name="nombre"
+              [(ngModel)]="formulario.nombre">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Apellidos"
+              labelPlacement="stacked"
+              type="text"
+              name="apellidos"
+              [(ngModel)]="formulario.apellidos">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Teléfono"
+              labelPlacement="stacked"
+              type="text"
+              name="telefono"
+              [(ngModel)]="formulario.telefono">
+            </ion-input>
+          </ion-item>
+
+        </div>
+
+        <ion-item class="direccion-item">
+          <ion-textarea
+            label="Dirección"
+            labelPlacement="stacked"
+            name="direccion"
+            [(ngModel)]="formulario.direccion">
+          </ion-textarea>
+        </ion-item>
+
+        <div class="form-actions">
+          <ion-button expand="block" color="primary" (click)="guardarCliente()">
+            {{ editando ? 'Guardar cambios' : 'Crear cliente' }}
+          </ion-button>
+
+          <ion-button
+            *ngIf="editando"
+            expand="block"
+            color="medium"
+            (click)="cancelarEdicion()">
+            Cancelar edición
+          </ion-button>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+    <div class="message success-message" *ngIf="mensaje">
+      {{ mensaje }}
+    </div>
+
+    <div class="message error-message" *ngIf="error">
+      {{ error }}
+    </div>
+
+    <div class="section-header">
+      <div>
+        <h2>Listado de clientes</h2>
+        <p>Clientes actualmente registrados en el sistema.</p>
+      </div>
+
+      <ion-button size="small" fill="outline" (click)="cargarClientes()">
+        Actualizar
+      </ion-button>
+    </div>
+
+    <p class="loading-text" *ngIf="cargando">
+      Cargando clientes...
+    </p>
+
+    <div class="cards-grid" *ngIf="!cargando && clientes.length > 0">
+      <ion-card class="data-card" *ngFor="let cliente of clientes">
+        <ion-card-header>
+          <div class="card-title-row">
+            <div>
+              <ion-card-title>
+                {{ cliente.nombre }} {{ cliente.apellidos }}
+              </ion-card-title>
+              <span class="card-subtitle">CUI: {{ cliente.cui }}</span>
+            </div>
+
+            <div class="avatar-circle">
+              {{ cliente.nombre.charAt(0) }}{{ cliente.apellidos.charAt(0) }}
+            </div>
+          </div>
+        </ion-card-header>
+
+        <ion-card-content>
+
+          <div class="info-row">
+            <strong>Teléfono</strong>
+            <span>{{ cliente.telefono }}</span>
+          </div>
+
+          <div class="info-row">
+            <strong>Dirección</strong>
+            <span>{{ cliente.direccion }}</span>
+          </div>
+
+          <div class="card-actions">
+            <ion-button expand="block" color="warning" (click)="editarCliente(cliente)">
+              Editar
+            </ion-button>
+
+            <ion-button expand="block" color="danger" (click)="eliminarCliente(cliente.cui)">
+              Eliminar
+            </ion-button>
+          </div>
+
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <div class="empty-state" *ngIf="!cargando && clientes.length === 0">
+      <div class="empty-icon">MG</div>
+      <h3>No hay clientes registrados</h3>
+      <p>Cuando registres clientes, aparecerán en esta sección.</p>
+    </div>
+
+  </div>
+
+</ion-content>

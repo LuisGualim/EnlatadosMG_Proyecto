@@ -1,0 +1,241 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Usuarios</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="page-container usuarios-page">
+
+    <div class="page-hero">
+      <div>
+        <span class="hero-label">Administración del sistema</span>
+        <h1>Usuarios</h1>
+        <p>Gestiona los usuarios que pueden iniciar sesión en la aplicación.</p>
+      </div>
+
+      <div class="hero-counter">
+        <span>{{ usuarios.length }}</span>
+        <small>Usuarios</small>
+      </div>
+    </div>
+
+    <ion-card class="csv-card">
+      <ion-card-header>
+        <ion-card-title>Carga masiva de usuarios</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <div class="csv-layout">
+
+          <div class="csv-info">
+            <p class="csv-description">
+              Selecciona un archivo CSV para cargar usuarios de forma masiva.
+            </p>
+
+            <div class="csv-format-title">
+              Formato requerido:
+            </div>
+
+            <div class="csv-format">
+              ID;Nombre;Apellido;Contraseña
+            </div>
+          </div>
+
+          <div class="csv-action-box">
+
+            <input
+              #usuariosCsvInput
+              type="file"
+              accept=".csv"
+              hidden
+              style="display: none;"
+              (change)="cargarCsvUsuarios($event)">
+
+            <div class="file-icon">
+              CSV
+            </div>
+
+            <div class="file-status">
+              <strong *ngIf="!nombreArchivoCsv">
+                Ningún archivo seleccionado
+              </strong>
+
+              <strong *ngIf="nombreArchivoCsv">
+                {{ nombreArchivoCsv }}
+              </strong>
+
+              <span *ngIf="!cargandoCsv">
+                Archivo permitido: .csv
+              </span>
+
+              <span *ngIf="cargandoCsv">
+                Cargando archivo...
+              </span>
+            </div>
+
+            <ion-button
+              expand="block"
+              color="medium"
+              [disabled]="cargandoCsv"
+              (click)="usuariosCsvInput.click()">
+              {{ cargandoCsv ? 'Cargando...' : 'Seleccionar archivo CSV' }}
+            </ion-button>
+
+          </div>
+
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="form-card">
+      <ion-card-header>
+        <ion-card-title>
+          {{ editando ? 'Modificar usuario' : 'Registrar nuevo usuario' }}
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <div class="form-grid">
+
+          <ion-item>
+            <ion-input
+              label="ID"
+              labelPlacement="stacked"
+              type="number"
+              name="id"
+              [(ngModel)]="formulario.id"
+              [disabled]="editando">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Nombre"
+              labelPlacement="stacked"
+              type="text"
+              name="nombre"
+              [(ngModel)]="formulario.nombre">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Apellidos"
+              labelPlacement="stacked"
+              type="text"
+              name="apellidos"
+              [(ngModel)]="formulario.apellidos">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Contraseña"
+              labelPlacement="stacked"
+              type="text"
+              name="password"
+              [(ngModel)]="formulario.password">
+            </ion-input>
+          </ion-item>
+
+        </div>
+
+        <div class="form-actions">
+          <ion-button expand="block" color="medium" (click)="guardarUsuario()">
+            {{ editando ? 'Guardar cambios' : 'Crear usuario' }}
+          </ion-button>
+
+          <ion-button
+            *ngIf="editando"
+            expand="block"
+            color="primary"
+            (click)="cancelarEdicion()">
+            Cancelar edición
+          </ion-button>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+    <div class="message success-message" *ngIf="mensaje">
+      {{ mensaje }}
+    </div>
+
+    <div class="message error-message" *ngIf="error">
+      {{ error }}
+    </div>
+
+    <div class="section-header">
+      <div>
+        <h2>Listado de usuarios</h2>
+        <p>Usuarios registrados en la lista enlazada del sistema.</p>
+      </div>
+
+      <ion-button size="small" fill="outline" color="medium" (click)="cargarUsuarios()">
+        Actualizar
+      </ion-button>
+    </div>
+
+    <p class="loading-text" *ngIf="cargando">
+      Cargando usuarios...
+    </p>
+
+    <div class="cards-grid" *ngIf="!cargando && usuarios.length > 0">
+      <ion-card class="data-card" *ngFor="let usuario of usuarios">
+        <ion-card-header>
+          <div class="card-title-row">
+            <div>
+              <ion-card-title>
+                {{ usuario.nombre }} {{ usuario.apellidos }}
+              </ion-card-title>
+              <span class="card-subtitle">ID: {{ usuario.id }}</span>
+            </div>
+
+            <div class="avatar-circle">
+              {{ usuario.nombre.charAt(0) }}{{ usuario.apellidos.charAt(0) }}
+            </div>
+          </div>
+        </ion-card-header>
+
+        <ion-card-content>
+
+          <div class="info-row">
+            <strong>Contraseña</strong>
+            <span>{{ usuario.password }}</span>
+          </div>
+
+          <div class="status-pill">
+            Usuario con acceso al sistema
+          </div>
+
+          <div class="card-actions">
+            <ion-button expand="block" color="warning" (click)="editarUsuario(usuario)">
+              Editar
+            </ion-button>
+
+            <ion-button expand="block" color="danger" (click)="eliminarUsuario(usuario.id)">
+              Eliminar
+            </ion-button>
+          </div>
+
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <div class="empty-state" *ngIf="!cargando && usuarios.length === 0">
+      <div class="empty-icon">MG</div>
+      <h3>No hay usuarios registrados</h3>
+      <p>Cuando registres usuarios, aparecerán en esta sección.</p>
+    </div>
+
+  </div>
+
+</ion-content>

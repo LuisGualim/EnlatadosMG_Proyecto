@@ -1,0 +1,72 @@
+<ion-content fullscreen class="login-content">
+
+  <div class="login-wrapper">
+
+    <div class="login-card">
+
+      <div class="logo-container">
+        <div class="logo-circle">
+          MG
+        </div>
+
+        <h1>Enlatados MG</h1>
+        <p>Sistema de gestión y distribución</p>
+      </div>
+
+      <div class="form-container">
+
+        <ion-item class="custom-input">
+          <ion-input
+            label="ID de usuario"
+            labelPlacement="stacked"
+            type="number"
+            name="id"
+            [(ngModel)]="id"
+            placeholder="Ingrese su ID">
+          </ion-input>
+        </ion-item>
+
+        <ion-item class="custom-input">
+          <ion-input
+            label="Contraseña"
+            labelPlacement="stacked"
+            type="password"
+            name="password"
+            [(ngModel)]="password"
+            placeholder="Ingrese su contraseña"
+            (keyup.enter)="iniciarSesion()">
+          </ion-input>
+        </ion-item>
+
+        <ion-text color="danger" *ngIf="error">
+          <div class="error-box">
+            {{ error }}
+          </div>
+        </ion-text>
+
+        <ion-button
+          expand="block"
+          class="login-button"
+          [disabled]="cargando"
+          (click)="iniciarSesion()">
+
+          <span *ngIf="!cargando">Iniciar sesión</span>
+
+          <span *ngIf="cargando" class="loading-text">
+            <ion-spinner name="crescent"></ion-spinner>
+            Validando...
+          </span>
+
+        </ion-button>
+
+      </div>
+
+      <div class="login-footer">
+        <p>Proyecto Programación III</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</ion-content>
